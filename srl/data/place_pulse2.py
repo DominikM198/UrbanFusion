@@ -581,7 +581,7 @@ class PlacePulse2DatasetModule(LightningDataModule):
             self.available_images_path, sep="\t", header=None
         )
         available_images_df["image_name"] = available_images_df[0].apply(
-            lambda x: x.split("/")[-1]
+            lambda x: x.replace("\\", "/").rsplit("/", 1)[-1]
         )
         gdf = gdf.merge(
             available_images_df, on="image_name", how="left", indicator=True
